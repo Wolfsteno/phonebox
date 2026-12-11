@@ -862,7 +862,8 @@ W.quotas = {
           continue;
         }
         const st = Q_STYLE[p.id.split('@')[0]] || { color: '#94a3b8', logo: '●' };
-        const card = h('div', 'q-card' + (p.limits.length >= 4 ? ' q-card-compact' : ''));
+        // fork: the Layout option (widgets.json); anything but "rows" keeps the upstream card
+        const card = h('div', 'q-card' + (p.limits.length >= 4 ? ' q-card-compact' : '') + (o.layout === 'rows' ? ' q-layout-rows' : ''));
         card.style.setProperty('--q', document.body.dataset.theme === 'white' ? st.light || 'var(--muted)' : st.color);
         card.style.flex = needsPaging && ps === 2 ? '1 1 0' : String(Math.max(1, p.limits.length) + 0.3);
         card.appendChild(h('div', 'q-head', h('span', 'q-logo', st.logo), h('span', 'q-name', p.name), h('span', 'q-plan', p.id === 'ollama' ? quotaText(p.plan) : p.plan),
