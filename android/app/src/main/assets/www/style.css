@@ -171,6 +171,9 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 #dots .dot.aim i { background: rgba(255, 255, 255, 0.9); transform: scale(1.5); }
 #dots i { transition: width .25s, background .25s, transform .15s; }
 body.dots-hidden #dots { display: none; }
+/* "fade" (Settings › Display › Page navigation): the dots show while the page changes or a finger is on them, then fade out; still there to touch */
+body.dots-fade #dots { opacity: 0; transition: opacity .8s ease; }
+body.dots-fade.dots-peek #dots, body.dots-fade #dots.paused { opacity: 1; transition-duration: .15s; }
 /* the page bar (Settings › Display › Page navigation): the same buttons with the page's icon and name */
 #dots .dot-ic, #dots .dot-nm { display: none; }
 #dots.pagebar {

@@ -3237,8 +3237,8 @@ $('ovConn').addEventListener('click', (e) => { e.stopPropagation(); haptic(); cl
 
 let dotsHoldTimer = 0, dotsHoldStart = null, heldDots = false;
 // ---- the page bar: the dots shown as buttons with each page's icon and name (Settings › Display › Page navigation)
-/** dots (default), auto (a bar while the dots are being used), bar (always, with its own space) or hidden (none). */
-export const pageBarMode = () => (['auto', 'bar', 'hidden'].includes(cfg.display?.pageBar) ? cfg.display.pageBar : 'dots');
+/** dots (default), auto (a bar while the dots are being used), bar (always, with its own space), hidden (none) or fade (dots shown while the page changes). */
+export const pageBarMode = () => (['auto', 'bar', 'hidden', 'fade'].includes(cfg.display?.pageBar) ? cfg.display.pageBar : 'dots');
 /** The edge the dots and the Allow / Deny buttons are stacked on: left, right, or '' (bottom or top). */
 const controlsSide = () => (['left', 'right'].includes(cfg.display?.controlsSide) ? cfg.display.controlsSide : '');
 /** Left or right when chosen; otherwise the bar goes where the controls are, so it stays within reach. */
@@ -3256,6 +3256,24 @@ function showPageBar() {
   };
   pageBarTimer = setTimeout(close, 5000);
 }
+let dotsPeekTimer = 0, dotsPeekPage = -1;
+/** In "fade" mode, shows the dots for a moment (a page change, a touch on them), then lets them fade out again. */
+function peekDots() {
+  if (pageBarMode() !== 'fade') return;
+  document.body.classList.add('dots-peek');
+  clearTimeout(dotsPeekTimer);
+  const hide = () => {
+    if (scrubFrom) { dotsPeekTimer = setTimeout(hide, 1000); return; } // not while a finger slides along them
+    document.body.classList.remove('dots-peek');
+  };
+  dotsPeekTimer = setTimeout(hide, 3000);
+}
+// registered after onScroll's listener, so curPage is already the page that was reached
+pager.addEventListener('scroll', () => {
+  if (curPage === dotsPeekPage) return;
+  dotsPeekPage = curPage;
+  peekDots();
+}, { passive: true });
 export function applyPageBar() {
   const mode = pageBarMode(), side = pageBarSide(), edge = controlsSide();
   const docked = mode === 'bar' && pages.length > 1;
@@ -3268,6 +3286,8 @@ export function applyPageBar() {
   const b = document.body.classList;
   b.toggle('pagebar-docked', docked);
   b.toggle('dots-hidden', mode === 'hidden'); // swipes, the volume keys and a long press on an empty spot still work (#475)
+  b.toggle('dots-fade', mode === 'fade');
+  if (mode !== 'fade') b.remove('dots-peek');
   b.toggle('pagebar-left', side === 'left');
   b.toggle('pagebar-right', side === 'right');
   b.toggle('controls-left', edge === 'left');
@@ -3326,6 +3346,11 @@ $('dots').addEventListener('pointerdown', (e) => {
     const opening = !$('dots').classList.contains('pagebar');
     showPageBar();
     if (opening) { scrubbed = true; return; } // this touch only opens the bar
+  }
+  if (pageBarMode() === 'fade') {
+    const faded = !document.body.classList.contains('dots-peek') && !$('dots').classList.contains('paused');
+    peekDots();
+    if (faded) { scrubbed = true; return; } // this touch only brings the dots back
   }
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   if (e.target.closest('.page-pause, .page-all')) return;
