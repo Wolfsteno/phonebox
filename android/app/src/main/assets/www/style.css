@@ -2560,10 +2560,12 @@ body.waking::after { opacity: 0; pointer-events: auto; transition: opacity .2s e
   padding-inline-start: calc(var(--dial) + 14px);
 }
 .q-layout-rows > .q-rings:not(.q-rings-grid) .q-dial {
-  position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%);
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
   /* the column keeps its width; in a short row the circle shrinks and stays centred in it (the svg keeps its ratio) */
   width: var(--dial); height: min(var(--dial), 100%);
 }
+/* left/right rather than inset-inline-start, which Chromium before 87 does not know (legacy-css.spec.js) */
+[dir="rtl"] .q-layout-rows > .q-rings:not(.q-rings-grid) .q-dial { left: auto; right: 0; }
 /* the dial is its own size container: the number follows the circle, a little larger than upstream's side-by-side one */
 .q-layout-rows > .q-rings:not(.q-rings-grid) .q-pct { font-size: max(13px, calc(min(100cqw, 100cqh) * .27)); }
 .q-layout-rows > .q-rings:not(.q-rings-grid) .q-meta { align-items: stretch; text-align: start; padding: 0; }
