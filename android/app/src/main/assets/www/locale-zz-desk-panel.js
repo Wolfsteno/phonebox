@@ -24,5 +24,6 @@ window.PhoneBoxLocaleData = Object.assign(pbNightMerge(window.PhoneBoxLocaleData
   "hi": {"strings": {"s.display.pageBar.fade": "फीके होते बिंदु: पेज बदलने पर दिखते हैं"}, "catalog": {"Rings side by side (default)": "रिंग साथ-साथ (डिफ़ॉल्ट)", "Rows: each ring beside its text": "पंक्तियाँ: हर रिंग अपने टेक्स्ट के पास"}},
   "cs": {"strings": {"s.display.pageBar.fade": "Mizející tečky: viditelné při změně stránky"}, "catalog": {"Rings side by side (default)": "Kruhy vedle sebe (výchozí)", "Rows: each ring beside its text": "Řádky: každý kruh vedle svého textu"}},
   "ar": {"strings": {"s.display.pageBar.fade": "نقاط تتلاشى: تظهر عند تغيير الصفحة"}, "catalog": {"Rings side by side (default)": "الحلقات جنبًا إلى جنب (افتراضي)", "Rows: each ring beside its text": "صفوف: كل حلقة بجانب نصها"}},
-  "zh-Hant": {"strings": {"s.display.pageBar.fade": "漸隱圓點：切換頁面時顯示"}, "catalog": {"Rings side by side (default)": "圓環並排（預設）", "Rows: each ring beside its text": "列：每個圓環旁邊是其文字"}}
+  "zh-Hant": {"strings": {"s.display.pageBar.fade": "漸隱圓點：切換頁面時顯示"}, "catalog": {"Rings side by side (default)": "圓環並排（預設）", "Rows: each ring beside its text": "列：每個圓環旁邊是其文字"}},
+  "fa": {"strings": {"s.display.pageBar.fade": "نقطه‌های محوشونده: هنگام تغییر صفحه نمایان می‌شوند"}, "catalog": {"Rings side by side (default)": "حلقه‌ها کنار هم (پیش‌فرض)", "Rows: each ring beside its text": "ردیف‌ها: هر حلقه کنار متن خودش"}}
 }));
