@@ -1,7 +1,8 @@
 # Wolfsteno/phonebox: the desk-panel fork
 
 A personal fork of [ersinkoc/phonebox](https://github.com/ersinkoc/phonebox), branched from the `v0.11.0` release
-(`731ca2b2`) on the `desk-panel` branch, for one Redmi 5 Plus used as a desk panel.
+(`731ca2b2`) on the `desk-panel` branch, for one Redmi 5 Plus used as a desk panel. Merged up to `v0.11.4` on
+2026-12-15.
 
 ## The rule: every change can be switched off
 
@@ -18,7 +19,7 @@ its switch.
 
 ## How the changes are kept apart from upstream
 
-- **Translations** of the fork's labels live in one pack, `www/locale-zz-desk-panel.js` (all 24 interface languages),
+- **Translations** of the fork's labels live in one pack, `www/locale-zz-desk-panel.js` (all 25 interface languages),
   loaded by `www/index.html` and `agent/PhoneBox.Agent/settings.html` before `i18n.js`. Upstream's dictionaries are not
   edited, so upstream updates merge cleanly.
 - **CSS** for a change sits in its own commented block next to the upstream rules it extends, scoped to a class that
@@ -33,6 +34,10 @@ its switch.
 | Agent unit tests | `dotnet test agent/PhoneBox.Agent.Tests` |
 | Release metadata, language lists | `python tools/check-release.py` |
 | UI tests against the web demo | `npx playwright test` in `tools/ui-tests` |
+
+The agent's own updater (Settings › Updates, `updates.auto`) installs upstream's releases over the fork's agent, which
+drops the fork's settings options (it did so from 2026-12-12 to 2026-12-15). Keep it off on a PC that runs the fork, and
+bring upstream in by merging (below) instead.
 
 ## Going back entirely
 
@@ -49,3 +54,17 @@ its switch.
 git fetch upstream --tags
 git merge v0.12.0   # or whichever release; the fork's changes are small and in their own blocks
 ```
+
+What to look at after a merge (from the `v0.11.4` merge, 2026-12-15):
+
+- Conflicts come where the fork adds one line next to lines upstream also adds: the language-pack `<script>` lists in
+  `www/index.html` and `settings.html` (keep upstream's lines, the fork's pack last), the `PageBar` check in `Config.cs`
+  (keep upstream's new lines, with `"fade"` in the list) and the quotas entry in `widgets.json` (upstream's entry, plus
+  the `layout` option at the end of its options).
+- A new interface language upstream needs a line in the fork's pack: `i18n.spec.js` and `i18n-coverage.spec.js` fail
+  until it has one (Persian, `fa`, arrived in 0.11.1).
+- The Rows CSS depends on the quota card's markup. In 0.11.4 upstream moved the rings into a grid (`.q-ring` became
+  `display: contents`, the text went into `.q-meta`), and the block was rewritten for it; `quota-rows.spec.js` catches
+  such a change.
+- On Windows the demo server behind the UI tests sometimes drops a request, and a test then fails with "LOAD FAIL" on
+  the page. Run the suite with `--retries=1`, as upstream's CI does; a test that fails twice is a real failure.
